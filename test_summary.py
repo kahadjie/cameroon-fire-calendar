@@ -22,8 +22,10 @@ BROWSER = next((c for c in CANDIDATES if c and Path(c).exists()), None)
 @pytest.mark.skipif(BROWSER is None, reason="no headless browser available")
 def test_summary_sentences_follow_the_data():
     page = (ROOT / "tests" / "summary_test.html").resolve().as_uri()
-    out = subprocess.run([BROWSER, "--headless=new", "--disable-gpu", "--virtual-time-budget=5000", "--dump-dom", page],
-                         capture_output=True, text=True, encoding="utf-8", timeout=120).stdout
-    result = re.search(r'<pre id="out">(.*?)</pre>', out, re.S)
-    assert result, "test page did not run"
+    # Chrome's sandbox cannot start on GitHub's Linux runners; the page is a local file of this repository.
+    sandbox = ["--no-sandbox"] if os.environ.get("GITHUB_ACTIONS") else []
+    run = subprocess.run([BROWSER, "--headless=new", "--disable-gpu", *sandbox, "--virtual-time-budget=5000",
+                          "--dump-dom", page], capture_output=True, text=True, encoding="utf-8", timeout=120)
+    result = re.search(r'<pre id="out">(.*?)</pre>', run.stdout, re.S)
+    assert result, f"test page did not run: {run.stderr[-1500:]}"
     assert result.group(1).strip() == "PASS", result.group(1)
