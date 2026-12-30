@@ -174,7 +174,7 @@ Requirements: Python 3.13 (pandas has no release for Python 3.15 yet) and pandas
 ```
 pip install pandas
 python validate.py            # held-out test of the rescaling, from aggregats.json (no raw data needed)
-python test_harmonize.py      # 10 tests on synthetic data
+python test_harmonize.py      # 11 tests on synthetic data
 python test_validate.py       # 4 tests of the held-out test
 python test_data.py           # 5 checks that the published data files agree
 python -m pytest              # all of the above + the summary-sentence test (21)
