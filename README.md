@@ -176,7 +176,8 @@ pip install pandas
 python validate.py            # held-out test of the rescaling, from aggregats.json (no raw data needed)
 python test_harmonize.py      # 10 tests on synthetic data
 python test_validate.py       # 4 tests of the held-out test
-python -m pytest              # all of the above + the summary-sentence test (15)
+python test_data.py           # 5 checks that the published data files agree
+python -m pytest              # all of the above + the summary-sentence test (21)
 python inspect_archives.py    # checks the real files in data/ (dates, satellites, confidence, breaks)
 python harmonize.py           # writes aggregats.json, grille.json and donnees.js
 python check_palette.py       # grayscale palette check
@@ -199,6 +200,7 @@ into `data/modis`, `data/snpp`, `data/noaa20`, `data/noaa21`. No API key is used
 | `validate.py` | held-out test of the rescaling (one year left out at a time); reads `aggregats.json` |
 | `test_validate.py` | tests of the held-out test on synthetic figures |
 | `inspect_archives.py` | inspection of the real files |
+| `test_data.py` | checks that `donnees.js`, `aggregats.json` and `grille.json` agree |
 | `check_palette.py` | grayscale palette check |
 | `summary.js` | the summary sentences at the top of the page, computed from the data |
 | `test_summary.py`, `tests/summary_test.html` | test of those sentences in a headless browser (skipped if none is installed) |
