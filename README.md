@@ -169,10 +169,10 @@ and the last day of the main series. Columns:
 
 ## Reproduce
 
-Requirements: Python 3.13 (pandas has no release for Python 3.15 yet) and pandas.
+Requirements: Python 3.13 (pandas has no release for Python 3.15 yet), pandas and pytest.
 
 ```
-pip install pandas
+pip install pandas pytest
 python validate.py            # held-out test of the rescaling, from aggregats.json (no raw data needed)
 python test_harmonize.py      # 11 tests on synthetic data
 python test_validate.py       # 4 tests of the held-out test
